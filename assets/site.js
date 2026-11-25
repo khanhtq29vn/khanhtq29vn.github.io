@@ -10,6 +10,15 @@
   "use strict";
 
   const VIEWS = ["overview", "publications", "systems", "teaching", "honors", "blog"];
+  const BLOG_POSTS = ["post-1", "post-2", "beyond-correct-predictions"];
+
+  function renderBlogPost(postId = null) {
+    const selected = BLOG_POSTS.includes(postId) ? postId : null;
+    document.getElementById("blogIndexView").classList.toggle("hidden", selected !== null);
+    BLOG_POSTS.forEach((id) => {
+      document.getElementById("blog-" + id).classList.toggle("hidden", id !== selected);
+    });
+  }
 
   const COLLAB_DATA = {
     pinanek: {
@@ -198,6 +207,7 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
   };
 
   const CMD_ITEMS = [
+    { title: "Beyond Correct Predictions: Principles of Evidence-Centred AI Evaluation", sub: "Lecture notes · measurement validity, evidence, and research methods", view: "blog", postId: "beyond-correct-predictions" },
     { title: "VietCheckMed (AAAI 2026 · Co-first author)", sub: "Medical regulatory compliance checking · HCMC Dept. of Health", view: "publications" },
     { title: "MM-RegCheck (ACM Multimedia 2026 · CORE A*)", sub: "Training-free Bayesian causal multimodal reasoning (TF-BEAR) & MedReg-MM benchmark", view: "publications"},
     { title: "VietCheckMed Engine (ACM CIKM 2026 · CORE A)", sub: "Scalable KaaS regulatory oversight platform ($0.0004/sample) · vietcheckmed.org", view: "publications"},
@@ -228,6 +238,7 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
             : "muted-copy shrink-0";
       }
     });
+    if (cleanTarget === "blog") renderBlogPost();
     if (pushHistory && history.pushState) {
       const hash = cleanTarget === "overview" ? "#about" : "#" + cleanTarget;
       if (window.location.hash !== hash) {
@@ -438,17 +449,18 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
     });
   };
 
-  window.openBlogPost = function openBlogPost(postId) {
-    document.getElementById("blogIndexView").classList.add("hidden");
-    document.getElementById("blog-post-1").classList.toggle("hidden", postId !== "post-1");
-    document.getElementById("blog-post-2").classList.toggle("hidden", postId !== "post-2");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  window.openBlogPost = function openBlogPost(postId, pushHistory = true) {
+    if (!BLOG_POSTS.includes(postId)) return;
+    window.switchView("blog", false);
+    renderBlogPost(postId);
+    const hash = "#blog/" + postId;
+    if (pushHistory && history.pushState && window.location.hash !== hash) {
+      history.pushState({ view: "blog", postId }, "", hash);
+    }
   };
 
   window.closeBlogPost = function closeBlogPost() {
-    document.getElementById("blogIndexView").classList.remove("hidden");
-    document.getElementById("blog-post-1").classList.add("hidden");
-    document.getElementById("blog-post-2").classList.add("hidden");
+    window.switchView("blog");
   };
 
   // XSS-Safe DOM Construction for the Command Palette (⌘K)
@@ -471,7 +483,8 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
       btn.className =
         "w-full text-left px-4 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 transition block";
       btn.addEventListener("click", () => {
-        window.switchView(m.view);
+        if (m.postId) window.openBlogPost(m.postId);
+        else window.switchView(m.view);
         window.closeCommandModal();
       });
 
@@ -543,6 +556,10 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
       const rawHash = window.location.hash.replace("#", "").toLowerCase();
       if (rawHash === "about" || !rawHash) {
         window.switchView("overview", false);
+      } else if (rawHash.startsWith("blog/")) {
+        const postId = rawHash.slice("blog/".length);
+        if (BLOG_POSTS.includes(postId)) window.openBlogPost(postId, false);
+        else window.switchView("blog", false);
       } else if (VIEWS.includes(rawHash)) {
         window.switchView(rawHash, false);
       }

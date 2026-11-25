@@ -1334,6 +1334,21 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
 
             <div class="space-y-6 body-copy">
               <article class="space-y-1.5 border-b hairline pb-5">
+                <div class="font-mono text-xs muted-copy">November 2026 · AI Evaluation &amp; Research Methods · Lecture Notes</div>
+                <h3 class="text-[17.5px] font-semibold">
+                  <button onclick="openBlogPost('beyond-correct-predictions')" class="acad-link text-left">
+                    Beyond Correct Predictions: Principles of Evidence-Centred AI Evaluation
+                  </button>
+                </h3>
+                <p class="text-[14.5px]">
+                  A short graduate-level guide to distinguishing correct predictions from justified judgments, designing meaningful controls, and building reproducible evaluations of AI systems.
+                </p>
+                <div class="pt-1">
+                  <button onclick="openBlogPost('beyond-correct-predictions')" class="font-mono text-xs acad-link">[Read about the lecture notes →]</button>
+                </div>
+              </article>
+
+              <article class="space-y-1.5 border-b hairline pb-5">
                 <div class="font-mono text-xs muted-copy">November 2026 · Systems, Compilers &amp; Rust · 8 min read</div>
                 <h3 class="text-[17.5px] font-semibold">
                   <button onclick="openBlogPost('post-1')" class="acad-link text-left">
@@ -1364,6 +1379,35 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
               </article>
             </div>
           </div>
+
+          <!-- Lecture Notes Reader: Beyond Correct Predictions -->
+          <article id="blog-beyond-correct-predictions" class="hidden space-y-5 body-copy">
+            <button onclick="closeBlogPost()" class="font-mono text-xs acad-link">← Back to all blog posts</button>
+            <div class="space-y-2 border-b hairline pb-4">
+              <div class="font-mono text-xs muted-copy">November 2026 · AI Evaluation &amp; Research Methods · Lecture Notes</div>
+              <h2 class="text-[24px] font-bold tracking-tight text-black dark:text-white leading-snug">
+                Beyond Correct Predictions: Principles of Evidence-Centred AI Evaluation
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-[15px] leading-[1.75] font-serif">
+              <p>
+                A model can predict the right label for the wrong reason. What does a correct prediction actually tell us about the meaning a system recognizes, the evidence that warrants its judgment, or how that judgment should change when the context changes?
+              </p>
+              <p>
+                These graduate-level notes explore those distinctions through elementary mathematical arguments, multimodal examples, and worked exercises. Topics include measurement validity, evidence sufficiency, compositional reasoning, change and preservation, experimental controls, and reproducible research design. The goal is to help researchers ask sharper questions about what their evaluations really measure.
+              </p>
+              <p>
+                <a id="bcp-overleaf-link" class="acad-link font-semibold" target="_blank" rel="noopener noreferrer" href="https://www.overleaf.com/project/6b06ef49792b93ef5a37d199/share#33b763db198bf4567e4d9c4b270e2d7cf6f44db5c0854ec0" aria-disabled="true">[Read the lecture notes on Overleaf →]</a>
+              </p>
+              <p>
+                This is a living educational resource, not a peer-reviewed paper or a claim of a new benchmark or method. Corrections, critical feedback, and reading suggestions are welcome via <a href="https://github.com/khanhtq29vn/khanhtq29vn.github.io/issues/new?title=Feedback%3A%20Beyond%20Correct%20Predictions" class="acad-link" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or <a href="mailto:khanhtq@u.nus.edu?subject=Feedback%3A%20Beyond%20Correct%20Predictions" class="acad-link">email</a>.
+              </p>
+              <p class="text-[13px] muted-copy">
+                <strong>AI disclosure:</strong> AI tools assisted with drafting, organization, and the development of illustrative examples. The notes are intended as an educational synthesis of established work and research practices; illustrative examples are not empirical model results.
+              </p>
+            </div>
+          </article>
 
           <!-- Full Blog Post 1 Reader -->
           <article id="blog-post-1" class="hidden space-y-5 body-copy">
