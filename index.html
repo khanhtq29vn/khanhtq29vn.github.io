@@ -193,6 +193,104 @@
       background-color: #3B97B6;
     }
 
+    /* Reusable, content-width-aware framework figure for research notes. */
+    .note-framework {
+      container: note-framework / inline-size;
+      box-sizing: border-box;
+      margin: 1.25rem 0;
+      padding: 1rem;
+      border: 1px solid var(--border-line);
+      border-radius: 0.5rem;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+      color: var(--text-body);
+    }
+
+    .note-framework__title {
+      margin: 0 0 0.75rem;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", Menlo, monospace;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    .note-framework__steps {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.625rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .note-framework__step {
+      position: relative;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0.75rem;
+      border: 1px solid var(--border-line);
+      border-top: 2px solid var(--cerulean);
+      border-radius: 0.375rem;
+      background: var(--bg-subtle);
+      overflow-wrap: anywhere;
+    }
+
+    .note-framework__number {
+      display: block;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", Menlo, monospace;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .note-framework__label {
+      display: block;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .note-framework__prompt {
+      display: block;
+      font-size: 0.8125rem;
+    }
+
+    .note-framework__arrow {
+      display: none;
+    }
+
+    .note-framework__caption {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @container note-framework (min-width: 20rem) {
+      .note-framework__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @container note-framework (min-width: 36rem) {
+      .note-framework__steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+      .note-framework__arrow {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 1px);
+        width: 1.25rem;
+        transform: translateY(-50%);
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+    }
+
     /* Custom Sleek Scrollbar for `| News` */
     .news-scroll::-webkit-scrollbar {
       width: 5px;
@@ -1334,6 +1432,19 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
 
             <div class="space-y-6 body-copy">
               <article class="space-y-1.5 border-b hairline pb-5">
+                <div class="font-mono text-xs muted-copy">November 2026 · The PhD Journey #01 · Academic Communication · 5 min read</div>
+                <h3 class="text-[17.5px] font-semibold">
+                  <button onclick="openBlogPost('phd-journey-01-cold-email')" class="acad-link text-left">
+                    The Art and Strategy of Cold Emailing Professors
+                  </button>
+                </h3>
+                <p class="text-[14.5px]">How to choose whom to contact, demonstrate genuine research fit, time your outreach, and follow up respectfully — without treating PhD admissions as an email optimization problem.</p>
+                <div class="pt-1">
+                  <button onclick="openBlogPost('phd-journey-01-cold-email')" class="font-mono text-xs acad-link">[Read PhD journey note →]</button>
+                </div>
+              </article>
+
+              <article class="space-y-1.5 border-b hairline pb-5">
                 <div class="font-mono text-xs muted-copy">November 2026 · Graduate Course Notes · CS6216 · 2 min read</div>
                 <h3 class="text-[17.5px] font-semibold">
                   <button onclick="openBlogPost('cs6216-misspecified-linear-bandits')" class="acad-link text-left">
@@ -1394,6 +1505,88 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
               </article>
             </div>
           </div>
+
+          <!-- The PhD Journey #01 -->
+          <article id="blog-phd-journey-01-cold-email" class="hidden space-y-5 body-copy">
+            <button onclick="closeBlogPost()" class="font-mono text-xs acad-link">← Back to all blog posts</button>
+            <div class="space-y-2 border-b hairline pb-4">
+              <div class="font-mono text-xs muted-copy">November 2026 · The PhD Journey #01 · Academic Communication · 5 min read</div>
+              <h2 class="text-[24px] font-bold tracking-tight text-black dark:text-white leading-snug">
+                The Art and Strategy of Cold Emailing Professors
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-[15px] leading-[1.75] font-serif">
+              <p>A cold email is not a miniature statement of purpose. It is an invitation to a conversation that makes sense for both people. As a PhD student, I want this series to focus on skills that remain useful long after admissions. I start with academic outreach, drawing on <a href="https://www.eugenevinitsky.com/posts/coldemails/" class="acad-link" target="_blank" rel="noopener noreferrer">Eugene Vinitsky’s A Guide to Cold Emailing</a>, university guidance and research on email response behaviour. The aim is not to maximize replies at any cost, but to build genuine research connections.</p>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">1. Decide whether to write before deciding what to write</h3>
+              <p>Check the programme’s admissions page, lab website, recruitment notice and funding arrangements. Some programmes expect you to identify a supervisor; others admit through a committee and match students later. <a href="https://www.ox.ac.uk/admissions/graduate/application-guide/starting-your-application/research-project-and-supervisor" class="acad-link" target="_blank" rel="noopener noreferrer">Oxford’s guidance</a> explicitly varies by course; <a href="https://www.clsp.jhu.edu/apply-for-phd/" class="acad-link" target="_blank" rel="noopener noreferrer">Johns Hopkins CLSP</a> says there is no need to ask about slots, but welcomes specific research questions. At NUS, consult the <a href="https://www.comp.nus.edu.sg/programmes/pg/phdcs/admissions/" class="acad-link" target="_blank" rel="noopener noreferrer">official Computing admissions page</a> and the relevant lab’s instructions. An encouraging reply is not an admission or funding offer. If outreach is discouraged, respect that.</p>
+              <p>Start a few months before the relevant application or funding deadline where possible; this is a planning buffer, not a rule. Shortlist by intellectual fit, supervisory availability and funding route, not rankings alone. Read recent work and one relevant paper carefully. Identify a concrete question, limitation or connection you genuinely care about. Do not contact someone just because their name appears on a paper; verify their current affiliation and role.</p>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">2. Make the research connection visible</h3>
+              <figure class="note-framework" aria-labelledby="cold-email-framework-title" aria-describedby="cold-email-framework-caption">
+                <div id="cold-email-framework-title" class="note-framework__title">The anatomy of a cold email</div>
+                <ol class="note-framework__steps" role="list">
+                  <li class="note-framework__step">
+                    <span class="note-framework__number" aria-hidden="true">01</span>
+                    <strong class="note-framework__label">Context</strong>
+                    <span class="note-framework__prompt">Who are you?</span>
+                    <span class="note-framework__arrow" aria-hidden="true">→</span>
+                  </li>
+                  <li class="note-framework__step">
+                    <span class="note-framework__number" aria-hidden="true">02</span>
+                    <strong class="note-framework__label">Fit</strong>
+                    <span class="note-framework__prompt">Why this lab?</span>
+                    <span class="note-framework__arrow" aria-hidden="true">→</span>
+                  </li>
+                  <li class="note-framework__step">
+                    <span class="note-framework__number" aria-hidden="true">03</span>
+                    <strong class="note-framework__label">Evidence</strong>
+                    <span class="note-framework__prompt">What have you done?</span>
+                    <span class="note-framework__arrow" aria-hidden="true">→</span>
+                  </li>
+                  <li class="note-framework__step">
+                    <span class="note-framework__number" aria-hidden="true">04</span>
+                    <strong class="note-framework__label">Ask</strong>
+                    <span class="note-framework__prompt">What are you asking for?</span>
+                  </li>
+                </ol>
+                <figcaption id="cold-email-framework-caption" class="note-framework__caption">A suggested writing sequence, not a validated admissions formula.</figcaption>
+              </figure>
+              <p>My suggested structure is <strong>context → fit → evidence → ask</strong>. In one sentence, say who you are and when you intend to apply. Connect a specific idea in the recipient’s work to a question you can explain. Offer one relevant piece of evidence: a thesis, paper, replication, small project or code sample. End with one answerable question. A publication is not a prerequisite; honest evidence of preparation is more useful than inflated credentials.</p>
+              <p>Aim for roughly 120–180 words as an editing heuristic, not a strict limit. Use a descriptive subject (e.g., “Prospective PhD applicant — evidence-grounded NLP — Fall 2027”), the correct title and surname, a readable CV PDF if appropriate, and one or two relevant links. Follow any requested materials instead. Avoid bulky attachments, generic praise and vague requests to review an entire application. If the email could be sent unchanged to ten other professors, revise it.</p>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">3. A worked example</h3>
+              <p>The following email is fictional and illustrates the structure; replace every detail with facts you can defend.</p>
+              <div class="border hairline rounded-md p-4 space-y-3 text-[14px]">
+                <p><strong>Subject: Prospective PhD applicant — robustness of multimodal evaluation — Fall 2027</strong></p>
+                <p>Dear Professor [Surname],</p>
+                <p>I am a final-year master’s student at [University], preparing to apply for the Fall 2027 PhD intake. My thesis examines evidence sensitivity in multimodal classifiers.</p>
+                <p>Your paper [Title] uses controlled image–text contrasts to evaluate compositional reasoning. I am interested in distinguishing failures of visual perception from failures to revise a judgment when evidence changes. In my thesis, I have implemented a small paired-evaluation pipeline ([link]), which I hope to extend with independently validated reference judgments.</p>
+                <p>If this direction fits your current research, would you be open to considering PhD applicants working on this topic for Fall 2027? I have attached my CV for context.</p>
+                <p>Thank you for your time.<br>Best regards,<br>[Name]</p>
+              </div>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">4. When to send — and when to follow up</h3>
+              <p>Tuesday around 9–11 a.m. in the recipient’s local time is a reasonable scheduling default, not a proven optimum. Prefer ordinary working hours and avoid known holidays, conference deadlines or advertised absences when practical. Check daylight-saving time when scheduling internationally. Send sooner if a deadline or an advertised opening requires it.</p>
+              <p>Evidence about timing is indirect. A set of web-study experiments favoured early-week invitations (<a href="https://pubmed.ncbi.nlm.nih.gov/34713425/" class="acad-link" target="_blank" rel="noopener noreferrer">2021 study</a>), whereas a randomized study of primary care physicians found no significant response difference between Tuesday and Friday (<a href="https://pubmed.ncbi.nlm.nih.gov/29422450/" class="acad-link" target="_blank" rel="noopener noreferrer">So et al., 2018</a>). Neither tests individualized emails to prospective PhD supervisors. I would spend more time on fit and clarity than optimizing the send hour.</p>
+              <p>As a practical default, allow 10–14 days before one polite follow-up in the original thread (longer during breaks or if an out-of-office message says so). <a href="https://www.postgraduate.study.cam.ac.uk/apply/before/find-supervisor" class="acad-link" target="_blank" rel="noopener noreferrer">Cambridge’s guidance</a> recommends patience and permits a reminder after a few weeks. A simple follow-up: “Dear Professor [Surname], I wanted to follow up on my note below about [specific topic]. If you are not taking students, I completely understand. Thank you for your time.” If silence continues, move on unless there is a substantive new reason to contact them. Never miss the formal application deadline while waiting.</p>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">5. Treat the reply as information, not a verdict</h3>
+              <p>Keep a small private log of the programme, deadline, research fit, date sent, follow-up and outcome. Contact a manageable number of genuinely suitable researchers individually, not a mass mailing list. If someone responds positively, clarify supervision, funding and the formal application route; use a short meeting to learn about expectations and mentoring, not merely to pitch yourself. Respect a refusal and never pressure someone for an answer.</p>
+              <p>No reply may reflect workload, funding, availability or institutional rules. It is not a reliable measure of your research potential. An academic field experiment by <a href="https://business.columbia.edu/faculty/research/what-happens-field-experiment-exploring-how-pay-and-representation-differentially" class="acad-link" target="_blank" rel="noopener noreferrer">Milkman, Akinola and Chugh (2015)</a> also found unequal responsiveness to otherwise identical requests associated with identity-signalling names in its U.S. sample. Good writing cannot remove structural bias. Vinitsky’s personal response rates are anecdotes, not benchmarks for applicants.</p>
+              <p>Do not invent familiarity with a paper, results, credentials, competing offers or an intention to pursue a project. If using AI to edit, verify every research claim and write in your own voice; never upload private correspondence or unpublished material without permission. No deceptive subjects, fabricated urgency, tracking pixels or automated follow-up campaigns.</p>
+              <p>The long-term skill is learning how to turn genuine curiosity into a clear, respectful request. That matters for PhD applications, but also for collaborations, internships and conversations about papers. A successful email is one you can stand behind even if nobody replies.</p>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">Sources &amp; further reading</h3>
+              <ul class="list-disc pl-5 space-y-1 text-[14px]">
+                <li><a href="https://www.eugenevinitsky.com/posts/coldemails/" class="acad-link" target="_blank" rel="noopener noreferrer">Eugene Vinitsky — A Guide to Cold Emailing (practitioner perspective)</a></li>
+                <li><a href="https://www.ox.ac.uk/admissions/graduate/application-guide/starting-your-application/research-project-and-supervisor" class="acad-link" target="_blank" rel="noopener noreferrer">University of Oxford — Research project and supervisor</a></li>
+                <li><a href="https://www.clsp.jhu.edu/apply-for-phd/" class="acad-link" target="_blank" rel="noopener noreferrer">Johns Hopkins CLSP — Apply for PhD (programme-specific FAQ)</a></li>
+                <li><a href="https://www.comp.nus.edu.sg/programmes/pg/phdcs/admissions/" class="acad-link" target="_blank" rel="noopener noreferrer">NUS Computing — PhD admission requirements</a></li>
+                <li><a href="https://www.postgraduate.study.cam.ac.uk/apply/before/find-supervisor" class="acad-link" target="_blank" rel="noopener noreferrer">University of Cambridge — Find a supervisor</a></li>
+                <li><a href="https://pubmed.ncbi.nlm.nih.gov/34713425/" class="acad-link" target="_blank" rel="noopener noreferrer">The day-of-invitation effect on participation in web-based studies (published online 2021)</a></li>
+                <li><a href="https://pubmed.ncbi.nlm.nih.gov/29422450/" class="acad-link" target="_blank" rel="noopener noreferrer">So et al. (2018) — Effect of Recruitment Methods on Response Rate in a Web-Based Study for Primary Care Physicians</a></li>
+                <li><a href="https://business.columbia.edu/faculty/research/what-happens-field-experiment-exploring-how-pay-and-representation-differentially" class="acad-link" target="_blank" rel="noopener noreferrer">Milkman, Akinola &amp; Chugh (2015) — What Happens Before?</a></li>
+              </ul>
+              <p class="text-[13px] muted-copy">Sources checked 28 November 2026. This is personal educational guidance, not official NUS admissions advice. Suggested word counts, scheduling windows and follow-up intervals are practical heuristics, not validated optima. Corrections and suggestions are welcome via <a href="https://github.com/khanhtq29vn/khanhtq29vn.github.io/issues/new?title=Feedback%3A%20PhD%20Journey%2001" class="acad-link" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+              <p class="text-[13px] muted-copy"><strong>AI disclosure:</strong> AI assisted with source exploration, drafting and editing. The example is fictional.</p>
+            </div>
+          </article>
 
           <!-- Lecture Notes Reader: Beyond Correct Predictions -->
           <article id="blog-beyond-correct-predictions" class="hidden space-y-5 body-copy">

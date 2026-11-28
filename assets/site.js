@@ -10,7 +10,7 @@
   "use strict";
 
   const VIEWS = ["overview", "publications", "systems", "teaching", "honors", "blog"];
-  const BLOG_POSTS = ["post-1", "post-2", "beyond-correct-predictions", "cs6216-misspecified-linear-bandits"];
+  const BLOG_POSTS = ["post-1", "post-2", "beyond-correct-predictions", "cs6216-misspecified-linear-bandits", "phd-journey-01-cold-email"];
 
   function renderBlogPost(postId = null) {
     const selected = BLOG_POSTS.includes(postId) ? postId : null;
@@ -207,6 +207,7 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
   };
 
   const CMD_ITEMS = [
+    { title: "The Art and Strategy of Cold Emailing Professors", sub: "The PhD Journey #01 · cold email, PhD applications, supervisor, academic networking", view: "blog", postId: "phd-journey-01-cold-email" },
     { title: "When Generalization Fails: What Misspecified Linear Bandits Teach Us About Sequential Decision Making", sub: "CS6216 · Graduate Course Notes · linear bandits, model misspecification, regret", view: "blog", postId: "cs6216-misspecified-linear-bandits" },
     { title: "Beyond Correct Predictions: Principles of Evidence-Centred AI Evaluation", sub: "Lecture notes · measurement validity, evidence, and research methods", view: "blog", postId: "beyond-correct-predictions" },
     { title: "VietCheckMed (AAAI 2026 · Co-first author)", sub: "Medical regulatory compliance checking · HCMC Dept. of Health", view: "publications" },
