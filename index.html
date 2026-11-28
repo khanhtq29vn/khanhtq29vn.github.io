@@ -1334,6 +1334,21 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
 
             <div class="space-y-6 body-copy">
               <article class="space-y-1.5 border-b hairline pb-5">
+                <div class="font-mono text-xs muted-copy">November 2026 · Graduate Course Notes · CS6216 · 2 min read</div>
+                <h3 class="text-[17.5px] font-semibold">
+                  <button onclick="openBlogPost('cs6216-misspecified-linear-bandits')" class="acad-link text-left">
+                    When Generalization Fails: What Misspecified Linear Bandits Teach Us About Sequential Decision Making
+                  </button>
+                </h3>
+                <p class="text-[14.5px]">
+                  Why sharing information across actions can both accelerate learning and hide the best decision, and why the structure of model error matters alongside its magnitude.
+                </p>
+                <div class="pt-1">
+                  <button onclick="openBlogPost('cs6216-misspecified-linear-bandits')" class="font-mono text-xs acad-link">[Read course note →]</button>
+                </div>
+              </article>
+
+              <article class="space-y-1.5 border-b hairline pb-5">
                 <div class="font-mono text-xs muted-copy">November 2026 · AI Evaluation &amp; Research Methods · Lecture Notes</div>
                 <h3 class="text-[17.5px] font-semibold">
                   <button onclick="openBlogPost('beyond-correct-predictions')" class="acad-link text-left">
@@ -1405,6 +1420,46 @@ class StructuralSkeletonBuilder(SkeletonBuilder):
               </p>
               <p class="text-[13px] muted-copy">
                 <strong>AI disclosure:</strong> AI tools assisted with drafting, organization, and the development of illustrative examples. The notes are intended as an educational synthesis of established work and research practices; illustrative examples are not empirical model results.
+              </p>
+            </div>
+          </article>
+
+          <!-- Graduate Course Notes Reader: CS6216 -->
+          <article id="blog-cs6216-misspecified-linear-bandits" class="hidden space-y-5 body-copy">
+            <button onclick="closeBlogPost()" class="font-mono text-xs acad-link">← Back to all blog posts</button>
+            <div class="space-y-2 border-b hairline pb-4">
+              <div class="font-mono text-xs muted-copy">November 2026 · Graduate Course Notes · CS6216 · 2 min read</div>
+              <h2 class="text-[24px] font-bold tracking-tight text-black dark:text-white leading-snug">
+                When Generalization Fails: What Misspecified Linear Bandits Teach Us About Sequential Decision Making
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-[15px] leading-[1.75] font-serif">
+              <p>
+                One lesson I took from CS6216 (Avanced Topics in Machine Learning) at NUS is that the assumptions that make learning efficient can also make it systematically wrong. In linear bandits, observing one action informs predictions about others. When the reward model is misspecified, that same information sharing can propagate bias: more observations need not correct a misleading model.
+              </p>
+              <p>
+                In a course project I worked on with Nurmukhammed Aitymbetov, a synthetic single-arm corruption made an otherwise underestimated action optimal. Over 20 trials of 6,000 rounds, our scaled LinUCB implementation incurred mean cumulative pseudo-regret of 1,432.6, compared with 44.0 for unstructured UCB. These numbers illustrate one controlled failure case, not a universal ranking of algorithms.
+              </p>
+              <p>
+                The deeper question is where approximation errors occur. Uniform misspecification can introduce a persistent error floor; gap-adjusted misspecification instead constrains error relative to the true suboptimality gap. Under explicit conditions, the latter permits sublinear regret. A model need not be equally accurate everywhere to support good decisions, but the structure of its errors must justify the generalization it makes.
+              </p>
+              <p>
+                Our co-authored notes develop these ideas through confidence bounds, optimal experimental design, phased elimination, and controlled simulations, distinguishing published guarantees from our implemented variants.
+              </p>
+              <h3 class="text-[17px] font-semibold text-black dark:text-white">Notes, code &amp; further reading</h3>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><span id="cs6216-notes-link" class="muted-copy">Lecture notes: <em>Contextual and Linear Bandits under Model Misspecification</em> (public link pending).</span></li>
+                <li><a href="https://github.com/khanhtq29vn/cs6216-misspecified-linear-bandits" class="acad-link" target="_blank" rel="noopener noreferrer">Project repository — code and experiments</a></li>
+                <li>Ghosh et al. (2017), <a href="https://arxiv.org/abs/1704.06880" class="acad-link" target="_blank" rel="noopener noreferrer">Misspecified Linear Bandits</a>.</li>
+                <li>Lattimore et al. (2020), <a href="https://proceedings.mlr.press/v119/lattimore20a.html" class="acad-link" target="_blank" rel="noopener noreferrer">Learning with Good Feature Representations in Bandits and in RL with a Generative Model</a>.</li>
+                <li>Liu et al. (2025), <a href="https://arxiv.org/abs/2501.05361" class="acad-link" target="_blank" rel="noopener noreferrer">No-Regret Linear Bandits under Gap-Adjusted Misspecification</a>.</li>
+              </ul>
+              <p>
+                Student-authored course material, not an official NUS publication or a new research paper. Corrections and discussion are welcome via <a href="https://github.com/khanhtq29vn/cs6216-misspecified-linear-bandits/issues" class="acad-link" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or <a href="mailto:khanhtq@u.nus.edu?subject=CS6216%20course%20note%20feedback" class="acad-link">email</a>.
+              </p>
+              <p class="text-[13px] muted-copy">
+                <strong>AI disclosure:</strong> AI tools assisted with drafting and editing this post, and with literature exploration, mathematical checks, writing, coding, and testing for the course project.
               </p>
             </div>
           </article>
